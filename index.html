@@ -110,6 +110,15 @@ section { padding-block: 4rem; scroll-margin-top: 1rem; }
 .timeline li::after { content: ""; position: absolute; left: 0; top: 0.4rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--dot); }
 .y-one { --dot: var(--mint); } .y-two { --dot: var(--teal); } .y-three { --dot: var(--y3); }
 .timeline li.izmir { --dot: var(--warm); }
+.timeline li.next::after { background: var(--bg, #fff); border: 2px dashed var(--y3); box-sizing: border-box; }
+.timeline li.next .when::after { content: "Sıradaki buluşma"; margin-left: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--warm-ink); background: var(--warm-soft); border-radius: 1rem; padding: 0.05rem 0.55rem; }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+@media (min-width: 800px) { .plan { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.plan li { display: grid; gap: 0.2rem; align-content: start; padding: 0.8rem 0.9rem; border-radius: 0.8rem; border: 1px solid var(--line); min-width: 0; }
+.plan li b { font-family: var(--display); font-size: 1.1rem; }
+.plan li.done { opacity: 0.7; }
+.plan li.soon { border-color: var(--warm); border-width: 2px; }
+.plan .note { font-size: 0.9rem; color: var(--muted); }
 .when { font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .what { font-weight: 600; line-height: 1.3; }
 .keys { font-size: 1rem; color: var(--muted); }
@@ -443,6 +452,7 @@ footer { border-top: 2px solid var(--line); padding-block: 2rem; font-size: 1rem
             <li><span class="when">Ekim 2026</span><span class="what">Üçüncü Yıla Başlangıç</span><span class="desc">Yaz boyunca yapılan birebir görüşmelerden çıkan ihtiyaçlarla üçüncü yılın hedeflerini belirledik. Her üyenin öğretmen esenliği üzerine kendi modülünü geliştirmesine karar verdik. Modüller topluluğun geri bildirimiyle gelişecek, yerel ya da çevrim içi oturumlarla uygulanacak ve kitaplaşacak.</span><span class="keys">modül geliştirme · yıl hedefleri</span></li>
             <li><span class="when">9 Kasım 2026</span><span class="what">Atölye Tasarımının Temelleri</span><span class="desc">Program geliştirme alanında uzman Dr. Zehra Kaplan ile yetişkin öğrenmesini ve atölye tasarımını çalıştık. Andragojinin ilkeleri, tersten tasarım, aktif öğrenme, güvenli alan ve öğrenmeyi görünür kılma başlıkları modüllerimizin ortak çerçevesini besledi.</span><span class="keys">andragoji · tersten tasarım</span></li>
             <li><span class="when">14 Aralık 2026</span><span class="what">Modül Sunumları 1</span><span class="desc">İlk iki modül taslağını topluluğa sunduk: Öz Belirleme Kuramı ve yaratıcı dramaya dayanan psikolojik ihtiyaçlar modülü ile duygu düzenleme modülü. Taslakları öğrenme çıktıları, güvenli alan ve okula aktarılabilirlik gibi ölçütlerle yapılandırılmış bir akran geri bildirimiyle değerlendirdik.</span><span class="keys">modül tasarımı · akran geri bildirimi</span></li>
+            <li class="next"><span class="when">18 Ocak 2027</span><span class="what">Modül Sunumları 2</span><span class="desc">İki yeni modül taslağı topluluğun akran geri bildirimine açılacak: Yıldız Baş'ın empati modülü ve Oya Orhun'un öğretmenler odasını bir buluşma alanı olarak merkeze alan Aidiyet ve Öğretmen Esenliği modülü.</span><span class="keys">empati · okula aidiyet</span></li>
           </ol>
         </div>
       </div>
@@ -606,6 +616,18 @@ footer { border-top: 2px solid var(--line); padding-block: 2rem; font-size: 1rem
       </div>
 
       <div class="sub">
+        <h3>Sunum takvimimiz</h3>
+        <p>2026-27 döneminde her buluşmada iki modül taslağı topluluğa sunuluyor. Yıl sonuna kadar modüllerin en az yarısını birlikte değerlendirmiş olmayı hedefliyoruz.</p>
+        <ol class="plan">
+          <li class="done"><b>Aralık</b><span>Canan · 1. bölüm</span><span>Nesibe · 1. bölüm</span><span class="note">14 Aralık'ta sunuldu</span></li>
+          <li class="soon"><b>Ocak</b><span>Yıldız · 1. bölüm</span><span>Oya · 1. bölüm</span><span class="note">18 Ocak</span></li>
+          <li><b>Şubat</b><span>Faruk · 1. bölüm ya da tamamı</span><span>Nesibe · 2. bölüm</span><span class="note">Şubat tatilinden sonra</span></li>
+          <li><b>Mart</b><span>Yıldız · 2. bölüm</span><span>Nazife · 1. bölüm</span></li>
+          <li><b>Nisan</b><span>Burçak · tamamı</span><span>Oya · 2. bölüm</span></li>
+        </ol>
+      </div>
+
+      <div class="sub">
         <h3>Modül konularımız</h3>
         <ul class="topics" aria-label="Modül konuları">
         <li>Öz-şefkat</li>
@@ -648,7 +670,7 @@ footer { border-top: 2px solid var(--line); padding-block: 2rem; font-size: 1rem
     return el;
   }
   add("circle", { cx: 160, cy: 160, r: 128, "class": "track" });
-  var items = document.querySelectorAll("#y1 li, #y2 li, #y3 li");
+  var items = document.querySelectorAll("#y1 li:not(.next), #y2 li:not(.next), #y3 li:not(.next)");
   items.forEach(function (li, i) {
     var a = (i / items.length) * 2 * Math.PI - Math.PI / 2;
     var isIzmir = li.classList.contains("izmir");
